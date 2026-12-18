@@ -31,6 +31,12 @@ def init_db():
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             name TEXT NOT NULL, email TEXT, subject TEXT,
             max_hours INTEGER DEFAULT 18, abbrev TEXT, expertise TEXT);
+        CREATE TABLE IF NOT EXISTS subjects(
+            code TEXT PRIMARY KEY, name TEXT NOT NULL, credits INTEGER,
+            type TEXT, semester INTEGER);
+        CREATE TABLE IF NOT EXISTS classes(
+            name TEXT PRIMARY KEY, semester INTEGER, section TEXT, room TEXT,
+            class_teacher_id INTEGER REFERENCES faculty(id));
         CREATE TABLE IF NOT EXISTS periods(
             period INTEGER PRIMARY KEY, start_time TEXT, end_time TEXT);
         CREATE TABLE IF NOT EXISTS assignments(
